@@ -1,0 +1,38 @@
+# RigCom v3.0 Configuration
+# Mobile-First Compiler for ARM64
+
+[project]
+name = "RigCom"
+version = "3.0.0"
+description = "Industrial-grade C compiler for mobile platforms"
+
+[build]
+target = "aarch64-linux-android"
+optimization = "O3"
+parallel = true
+max_workers = 8
+
+[features]
+simd = true
+crypto = true
+fx_math = true
+inline_aggressive = true
+dead_code_elimination = true
+
+[platform]
+cpu = "cortex-a78"
+simd_extensions = ["simd", "crypto", "fp16", "bf16"]
+memory_alignment = 64
+
+[output]
+dir = ".rigcom_build"
+binary = "output"
+debug_symbols = false
+strip_binary = true
+
+[diagnostics]
+real_time_errors = true
+auto_suggestions = true
+strict_types = true
+warn_unused = true
+warn_shadowing = true
